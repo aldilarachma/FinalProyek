@@ -119,18 +119,41 @@
                 </a>
  
                 @if($transaksi->status == 'Dipinjam')
-                    <form action="{{ route('transaksi.kembalikan', $transaksi->id) }}" method="POST"
-                          onsubmit="return confirm('Yakin buku sudah dikembalikan?');">
+                    <button type="button" id="btn-kembalikan"
+                            class="inline-flex items-center gap-1 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700">
+                        <i class="bi bi-box-arrow-in-left"></i> Kembalikan Buku
+                    </button>
+
+                    <form id="form-kembalikan" action="{{ route('transaksi.kembalikan', $transaksi->id) }}" method="POST" class="hidden">
                         @csrf
                         @method('PUT')
-                        <button type="submit" 
-                                class="inline-flex items-center gap-1 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700">
-                            <i class="bi bi-box-arrow-in-left"></i> Kembalikan Buku
-                        </button>
                     </form>
                 @endif
             </div>
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.getElementById('btn-kembalikan')?.addEventListener('click', function() {
+    Swal.fire({
+        title: 'Konfirmasi Pengembalian',
+        text: 'Apakah Anda yakin ingin mengembalikan buku ini?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#16a34a',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: '<i class="bi bi-check-lg"></i> Ya, Kembalikan!',
+        cancelButtonText: 'Batal',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.getElementById('form-kembalikan').submit();
+        }
+    });
+});
+</script>
+@endpush
 @endsection

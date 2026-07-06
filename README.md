@@ -1,100 +1,139 @@
-# Sistem Informasi Perpustakaan Digital UIN Gusdur
+# 📚 Sistem Informasi Perpustakaan Digital UIN Gusdur
 
-Project tugas akhir praktikum pemrograman web Laravel 12 dengan antarmuka modern menggunakan Tailwind CSS.
+## 📝 Deskripsi Project
+**Sistem Informasi Perpustakaan Digital UIN KH. Abdurrahman Wahid Pekalongan** adalah aplikasi web manajemen perpustakaan modern yang dibangun untuk memenuhi tugas akhir praktikum pemrograman web (Pertemuan 15). 
+
+Aplikasi ini mempermudah admin perpustakaan dalam mengelola katalog buku, database anggota, serta mencatat transaksi peminjaman dan pengembalian buku secara real-time. Antarmuka aplikasi dirancang ulang secara menyeluruh menggunakan Tailwind CSS agar memiliki tampilan yang premium, interaktif, responsif, serta nyaman digunakan baik di perangkat desktop maupun mobile.
 
 ---
 
-## 🚀 Fitur Utama & Kepatuhan Tugas
+## 💻 Tech Stack
+Aplikasi ini dibangun menggunakan teknologi modern berikut:
+* **Framework Backend**: Laravel 12.x (PHP 8.2+)
+* **Starter Kit & Auth**: Laravel Breeze (Blade & Alpine.js)
+* **Frontend Styling**: Tailwind CSS v4.0 (Vite Asset Bundler)
+* **Databases**: MySQL / MariaDB
+* **Grafik & Visualisasi**: Chart.js v4.x (via CDN)
+* **Dialog & Modal**: SweetAlert2 (via CDN)
+* **PDF Generator**: barryvdh/laravel-dompdf v3.1
+* **Ikonografi**: Bootstrap Icons
 
-### 📦 Tugas 1: Fitur Pengembalian Buku & Denda (40%)
-- **Pengembalian Mandiri**: Tombol "Kembalikan Buku" dinamis di halaman detail transaksi.
-- **Kalkulasi Denda Otomatis**: Sistem menghitung otomatis denda keterlambatan sebesar **Rp 5.000 / hari**.
-- **Stok Terintegrasi**: Stok buku otomatis bertambah (+1) saat buku dikembalikan tepat waktu maupun terlambat.
+---
+
+## 🚀 Fitur Lengkap (Checklist Kepatuhan Tugas)
+
+### 📦 Tugas 1: Fitur Pengembalian Buku & Perhitungan Denda (40%)
+- [x] **Pengembalian Mandiri**: Tombol "Kembalikan Buku" dinamis di detail transaksi jika status masih `Dipinjam`.
+- [x] **Konfirmasi SweetAlert2**: Dialog konfirmasi interaktif SweetAlert2 sebelum memproses pengembalian buku.
+- [x] **Kalkulasi Denda Otomatis**: Perhitungan denda keterlambatan sebesar **Rp 5.000 / hari** berdasarkan tanggal kembali.
+- [x] **Stok Terintegrasi**: Stok buku otomatis bertambah (+1) saat buku berhasil dikembalikan.
 
 ### 📊 Tugas 2: Laporan Transaksi Komprehensif (30%)
-- **Filter Fleksibel**: Penyaringan data berdasarkan rentang tanggal pinjam, status transaksi (Semua, Dipinjam, Dikembalikan), dan anggota perpustakaan.
-- **Statistik Laporan**: Menampilkan total transaksi dan akumulasi denda secara dinamis berdasarkan hasil pencarian.
-- **Ekspor Dokumen**: Tombol unduh laporan resmi berformat PDF.
+- [x] **Akses Laporan**: Tombol laporan di samping tombol pinjam buku pada daftar transaksi.
+- [x] **Filter Rentang Tanggal**: Menyaring laporan berdasarkan tanggal pinjam (dari - sampai).
+- [x] **Filter Status Transaksi**: Menyaring transaksi dengan status Semua, Dipinjam, atau Dikembalikan.
+- [x] **Filter Anggota**: Dropdown dinamis untuk melihat transaksi per anggota tertentu.
+- [x] **Ringkasan Akumulasi**: Menampilkan total transaksi dan jumlah denda dinamis hasil pencarian.
+- [x] **Ekspor PDF**: Mengunduh berkas laporan dalam format PDF resmi.
 
 ### 🔔 Tugas 3: Notifikasi & Deteksi Keterlambatan (30%)
-- **Dashboard Widget**:
-  - Statistik Card khusus **"Buku Terlambat"** dengan indikator border merah.
-  - Widget list **"Anggota Terlambat"** yang mendeteksi anggota yang belum mengembalikan buku beserta jumlah hari keterlambatan.
-- **Badge Status di Transaksi**: Badge merah bertuliskan **"Terlambat X Hari"** pada baris transaksi di tabel utama.
-- **Peringatan Detail**: Banner merah peringatan keterlambatan di halaman detail transaksi.
+- [x] **Statistik Dashboard**: Card merah khusus "Buku Terlambat" di dashboard.
+- [x] **Widget Buku Terlambat**: Daftar nama anggota yang terlambat mengembalikan buku beserta selisih hari keterlambatannya.
+- [x] **Badge Terlambat**: Indikator merah "Terlambat X Hari" pada tabel daftar transaksi.
+- [x] **Alert Detail Peringatan**: Banner peringatan estimasi denda berjalan di halaman detail transaksi.
+
+### 🔍 Fitur Tambahan & Praktikum (Bonus Pelengkap)
+- [x] **Global Search (Praktikum 3)**: Kolom search box di navbar dekat profil untuk mencari Buku, Anggota, dan Transaksi dengan tabbed interface & keyword highlighting.
+- [x] **Enhanced Dashboard (Praktikum 2)**: 8 Card statistik lengkap & 2 Grafik Chart.js (Line + Doughnut).
+- [x] **Top 5 Anggota Teraktif**: Tabel keaktifan peminjaman anggota di dashboard.
+- [x] **Responsive Mobile Layout**: Penyesuaian search box mobile di dalam hamburger menu.
 
 ---
 
-## 🛠️ Langkah Instalasi Lokal
+## 🛠️ Instalasi Step-by-Step
 
-1. **Clone repositori**:
+Jalankan perintah berikut secara berurutan di terminal lokal Anda:
+
+1. **Clone Repositori**:
    ```bash
    git clone <link-repository-github-anda>
    cd perpustakaan
    ```
 
-2. **Install dependensi PHP & JS**:
+2. **Install Dependensi Composer (PHP)**:
    ```bash
    composer install
+   ```
+
+3. **Install Dependensi NPM (JavaScript/Tailwind)**:
+   ```bash
    npm install
    ```
 
-3. **Konfigurasi Environment**:
-   Salin file `.env.example` menjadi `.env`, lalu sesuaikan kredensial database Anda.
+4. **Konfigurasi Environment**:
+   Salin file konfigurasi contoh dan buat application key:
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
+   *Catatan: Sesuaikan nama dan kredensial database Anda di dalam file `.env` yang baru dibuat.*
 
-4. **Jalankan Migrasi Database**:
+5. **Jalankan Migrasi & Database Seeder**:
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
    ```
 
-5. **Kompilasi Aset Tailwind CSS**:
+6. **Kompilasi Aset Frontend (Tailwind/Vite)**:
    ```bash
    npm run build
    ```
 
-6. **Jalankan Web Server**:
+7. **Jalankan Server Lokal**:
    ```bash
    php artisan serve
    ```
-   Buka aplikasi di browser melalui url: `http://localhost:8000`.
+   Akses sistem melalui alamat browser: `http://localhost:8000`.
 
 ---
 
-## 📸 Dokumentasi Screenshot Aplikasi
-*(Simpan seluruh file screenshot Anda di dalam folder `screenshots/` pada root project dengan nama file yang sesuai agar tampil di bawah ini)*
+## 📸 Dokumentasi Screenshots
+*(Simpan seluruh file tangkapan layar Anda di dalam folder `screenshots/` agar tampil di bawah ini)*
 
-### 1. Dashboard Utama & Widget Terlambat
-Tampilan Dashboard dengan 5 Card statistik dan list detail anggota yang terlambat mengembalikan buku.
-![Dashboard Utama](screenshots/1_dashboard.png)
+### 1. Dashboard Utama & Widget Chart
+Dashboard lengkap dengan 8 Card statistik, 2 grafik Chart.js, widget buku terlambat, dan peringkat anggota.
+![Dashboard Utama](screenshots/das.png)
 
-### 2. Katalog Buku (Desain Checkbox Bulat & Card Highlight)
-Tampilan daftar buku dengan background gradasi, custom checkbox bulat, dan highlight biru saat dicentang.
-![Katalog Buku](screenshots/2_katalog_buku.png)
+### 2. Katalog Buku Modern
+Desain kartu buku gradasi dengan checkbox bulat dan efek highlight biru saat terpilih.
+![Katalog Buku](screenshots/book.png)
 
-### 3. Daftar Transaksi & Badge Keterlambatan
-Tabel riwayat peminjaman dengan badge merah bertuliskan "Terlambat X hari".
-![Daftar Transaksi](screenshots/3_daftar_transaksi.png)
+### 3. Daftar Transaksi & Tombol Laporan
+Tabel list peminjaman buku dengan tombol Laporan di samping tombol Pinjam Buku dan badge merah terlambat.
+![Daftar Transaksi](screenshots/lapi.png)
 
-### 4. Detail Transaksi & Warning Denda
-Tampilan detail transaksi peminjaman lengkap dengan banner peringatan denda keterlambatan dan tombol pengembalian buku.
-![Detail Transaksi](screenshots/4_detail_transaksi.png)
+### 4. Detail Transaksi & SweetAlert2
+Halaman rincian transaksi dengan warning banner denda dan modal konfirmasi SweetAlert2.
+![Detail Transaksi](screenshots/ler.png)
 
-### 5. Halaman Laporan Transaksi & Filter
-Halaman laporan pencarian berdasarkan tanggal, status, dan anggota dengan akumulasi total denda.
-![Laporan Transaksi](screenshots/5_laporan_transaksi.png)
+### 5. Halaman Laporan & Filter Laporan
+Halaman penyaringan laporan transaksi beserta perhitungan total denda berjalan.
+![Laporan Transaksi](screenshots/lap.png)
 
-### 6. File Hasil Export PDF Laporan
-Tampilan cetak dokumen resmi laporan transaksi format PDF.
-![Laporan PDF](screenshots/6_laporan_pdf_1.png)
+### 6. Berkas PDF Cetak Laporan
+Tampilan dokumen cetak ekspor laporan format PDF.
+![Laporan PDF](screenshots/pdf.png)
+
+### 7. Global Search & Tab Highlights
+Search box di navbar atas dekat profil dan halaman pencarian global ber-tab dengan teks kuning stabilo.
+![Global Search](screenshots/search.png)
 
 ---
 
-## 🎓 Kredensial Pengembang
-- **Nama**: Admin Perpustakaan
-- **Email**: admin@perpustakaan.com
-- **Password**: password123
-- **Instansi**: Universitas Islam Negeri KH Abdurrahman Wahid Pekalongan (UIN Gusdur)
+## 👤 Author Info
+* **Nama Lengkap**: [Nama Lengkap Anda]
+* **NIM**: [NIM Anda]
+* **Kelas**: [Kelas Praktikum Anda]
+* **Instansi**: Universitas Islam Negeri KH. Abdurrahman Wahid Pekalongan (UIN Gusdur)
+* **Kredensial Login Pengujian**:
+  * **Email Admin**: `admin@perpustakaan.com`
+  * **Password**: `password123`

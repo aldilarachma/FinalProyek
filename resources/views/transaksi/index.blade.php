@@ -9,10 +9,16 @@
         <i class="bi bi-arrow-left-right"></i>
         Daftar Transaksi Peminjaman
     </h1>
-    <a href="{{ route('transaksi.create') }}"
-       class="inline-flex items-center gap-1 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700">
-        <i class="bi bi-plus-circle"></i> Pinjam Buku
-    </a>
+    <div class="flex items-center gap-2">
+        <a href="{{ route('transaksi.laporan') }}"
+           class="inline-flex items-center gap-1 px-4 py-2 bg-purple-600 text-white text-sm font-medium rounded-md hover:bg-purple-700">
+            <i class="bi bi-file-earmark-bar-graph"></i> Laporan
+        </a>
+        <a href="{{ route('transaksi.create') }}"
+           class="inline-flex items-center gap-1 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700">
+            <i class="bi bi-plus-circle"></i> Pinjam Buku
+        </a>
+    </div>
 </div>
 
 {{-- Statistik --}}
