@@ -130,9 +130,9 @@ Search box di navbar atas dekat profil dan halaman pencarian global ber-tab deng
 ---
 
 ## 👤 Author Info
-* **Nama Lengkap**: [Nama Lengkap Anda]
-* **NIM**: [NIM Anda]
-* **Kelas**: [Kelas Praktikum Anda]
+* **Nama Lengkap**: Aldila Rachma Aulia
+* **NIM**: 60324066
+* **Kelas**: Pemrograman web II (B)
 * **Instansi**: Universitas Islam Negeri KH. Abdurrahman Wahid Pekalongan (UIN Gusdur)
 * **Kredensial Login Pengujian**:
   * **Email Admin**: `admin@perpustakaan.com`
